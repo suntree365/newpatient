@@ -116,7 +116,7 @@ function openConsult(){
  const f=consultForms[kind];$('consultTitle').textContent=f.title;$('consultIntro').textContent=f.intro;$('consultName').textContent=$('patient').value.trim()+'님 · 기본정보 입력 완료';
  $('consultStatus').hidden=true;const root=$('consultQuestions');root.replaceChildren();
  f.questions.forEach((q,i)=>{
-  const section=document.createElement('div');section.className='section';const heading=document.createElement('h2');heading.textContent=(i+1)+'. '+q.label+(q.required?' *':'');heading.id='cq-'+q.id;section.append(heading);
+  const section=document.createElement('div');section.className='section';const heading=document.createElement('h2');heading.textContent=(i+1)+'. '+q.label.replace(/^\d+\.\s*/,'')+(q.required?' *':'');heading.id='cq-'+q.id;section.append(heading);
   if(q.description){const desc=document.createElement('p');desc.className='hint';desc.textContent=q.description;section.append(desc);}
   if(q.type==='text'){
    const input=document.createElement('input');input.id='ca-'+q.id;input.setAttribute('aria-labelledby',heading.id);input.autocomplete='off';input.maxLength=100;input.placeholder=q.examples[0];input.value=consultAnswers[q.id];input.oninput=()=>{consultAnswers[q.id]=input.value.trim();consultValidate()};section.append(input);
